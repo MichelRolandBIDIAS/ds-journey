@@ -3,10 +3,10 @@ print("My predictions are : 3.5 and float")
 
 print("------------------")
 
-print(7//2)
-print("My predictions are : 3")
+print(7//3)
+print("My predictions are : 2")
 print("------------------")
-print(7 % 2)
+print(7 % 3)
 print("My predictions are : 1")
 print("------------------")
 print("3" + "4")
