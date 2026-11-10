@@ -1,0 +1,23 @@
+print(7/2, type(7/2))
+print("My predictions are : 3.5 and float")
+
+print("------------------")
+
+print(7//2)
+print("My predictions are : 3")
+print("------------------")
+print(7 % 2)
+print("My predictions are : 1")
+print("------------------")
+print("3" + "4")
+print("My predictions are : 34")
+print("------------------")
+print(int("3") + 4)
+print("My predictions are : 7")
+print("------------------")
+print(0.1 + 0.2 == 0.3)
+print("My predictions are : True")
+print("------------------")
+print(bool(""), bool("0"), bool(0))
+print("My predictions are : False, True, False")
+
