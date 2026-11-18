@@ -1,1 +1,0 @@
-ds-journey\semaine-01\exercices
