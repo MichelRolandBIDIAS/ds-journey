@@ -5,7 +5,7 @@ class Compteur:
 
         if numero.strip() == "":
             raise ValueError("Le numero ne doit pas etre un chaine vide")
-        self.numero = numero.strip()  
+        self.numero = numero.strip().upper()  
            
         self.releves = []           
 
@@ -79,7 +79,7 @@ assert compteur_1.releves is not compteur_2.releves, " Les deux releves sont par
 assert compteur_2.consommation_totale() == 480, "consommation_totale() ne renvoie pas le cumul attendu"
 assert compteur_2.mois_depassement(500) is None, "mois_depassement() ne renvoie pas None alors que le budget n'est jamais dépassé"
 assert compteur_3.releves == [], "la liste de releves de ce compteur est partagee avec un autre"
-
+assert Compteur(" c013 ").numero == "C013", "la chaine de normalisation a echoue"
 
 try:
     Compteur("")
