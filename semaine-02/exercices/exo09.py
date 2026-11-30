@@ -11,7 +11,7 @@ def lire_releves(chemin):
 
     la verification se fait suivant la sequence :  mois, consommation.
 
-    La fonction remonte une FileNoteFoundError si le fichier n'existe pas
+    La fonction remonte une FileNotFoundError si le fichier n'existe pas
     Notons que la premiere anomalie rencontree donne la raison du rejet
     """
     valides = []
@@ -39,18 +39,33 @@ def lire_releves(chemin):
                             valides.append({"numero": ligne["numero"].strip().upper(), "mois": mois, "kwh" : kwh })
         
     return (valides, invalides)
+
+
+def consommation_par_compteur(valides):
+
+    """
+    Renvoie un dictionnaire sous le format {numero: total_kwh}
+    """
+    conso_compteur={}
+    for releve in valides:
+        if releve["kwh"] >= 0:
+            conso_compteur[releve["numero"]] = conso_compteur.get(releve["numero"], 0) + releve["kwh"]
+
+    return conso_compteur
+
         
 
-valides, invalides = lire_releves("releves_mois.csv")
+valides, invalides = lire_releves("releves.csv")
 
-print(invalides)
+total_consommation = consommation_par_compteur(valides)
 
 assert len(valides) == 5, "Le nombre de releves valides est incorrecte"
-assert len(invalides) == 4, "Le nombre de releves invalides est incorrecte"
+assert len(invalides) == 2, "Le nombre de releves invalides est incorrecte"
 assert valides[2]["numero"] == "C014", "La normalisation a echoue"
 assert type(valides[1]["kwh"]) is float, "La conversion en float a echoue"
-assert invalides == [(5, "consommation vide"), (6, "consommation illisible"), (9, "mois illisible"), (10, "mois vide")], "La liste des releves invalides est incorrecte de ce qui est attendu "
-
+assert invalides == [(5, "consommation vide"), (6, "consommation illisible")], "La liste des releves invalides est incorrecte de ce qui est attendu "
+assert len(total_consommation) == 3, "Le nombre de compteurs dans le dictionnaire est incorrect"
+assert total_consommation["C013"] == 215, "Consommation_par_compteur() ne renvoie pas le cumul attendu"
 try:
     lire_releves("releves2.csv")
 except FileNotFoundError:
