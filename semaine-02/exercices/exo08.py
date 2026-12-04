@@ -97,4 +97,5 @@ else:
     raise AssertionError("Le test d'un numero de compteur vide a trois espaces a échoué")
 
 
+
 print("Tous les tests passent")
