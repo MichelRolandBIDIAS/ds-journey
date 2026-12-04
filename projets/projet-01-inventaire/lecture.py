@@ -5,7 +5,7 @@ def lire_releves(chemin):
     Renvoie un tuple de deux listes,
     (valides, invalides) qui contiennent respectivement
     valide = [{"numero" :, "mois" :, "kwh" :}]
-    invalide = [("numero_ligne", "raison du rejet")]
+    invalide = [("numero_ligne", "numero", "raison du rejet")]
 
     Ces raisons sont : mois vide, mois illisible, consommation vide, consommation illisible
 
@@ -21,20 +21,20 @@ def lire_releves(chemin):
         lecteur = csv.DictReader(fichier)
         for numero_ligne, ligne in enumerate(lecteur, start= 2):
             if ligne["mois"].strip() == "":
-                invalides.append((numero_ligne,"mois vide"))
+                invalides.append((ligne["numero"].strip().upper(), "mois vide"))
             else:
                 try:
                     mois = int(ligne["mois"])
                 except ValueError :
-                    invalides.append((numero_ligne,"mois illisible"))
+                    invalides.append((numero_ligne, ligne["numero"].strip().upper(), "mois illisible"))
                 else :
                     if ligne["kwh"].strip() == "":
-                        invalides.append((numero_ligne,"consommation vide"))
+                        invalides.append((numero_ligne, ligne["numero"].strip().upper(), "consommation vide"))
                     else :
                         try:
                             kwh = float(ligne["kwh"])
                         except ValueError :
-                            invalides.append((numero_ligne,"consommation illisible"))
+                            invalides.append((numero_ligne, ligne["numero"].strip().upper(), "consommation illisible"))
                         else :
                             valides.append({"numero": ligne["numero"].strip().upper(), "mois": mois, "kwh" : kwh })
         
